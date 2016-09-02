@@ -4,11 +4,11 @@ gnome-builder depends on gnome bleeding edge modules, so compile and run it is h
 
 At this time this repo is focused on adding debugger feature to gnome-builder. To contribute:
 
-1. check jhbuild install
+1. check jhbuild install (install all required modules on distros outside debian and ubuntu, package names can differ: In my distro -arch linux- a required package xorg-macros is called xorg-util-macros, etc...)
 
         $ jhbuild sysdeps
 
-2. config gnome-builder
+2. config jhbuild to use this repo and debugger branch:
 
         $ echo "branches['gnome-builder'] = ('https://github.com/albfan/gnome-builder', 'debugger')" >> ~/.config/jhbuildrc
 
