@@ -1,6 +1,6 @@
 #Building gnome-builder
 
-gnome-builder depends on gnome bleeding edge modules, so compile and run it is hard on an existing distro. You should use jhbuild to create an up-to-date gnome environment ready to execute gnome-builder.
+gnome-builder depends on gnome bleeding edge modules, so compile and run it is hard on an existing distro. You should use [jhbuild](https://developer.gnome.org/jhbuild/) to create an up-to-date gnome environment ready to execute gnome-builder.
 
 At this time this repo is focused on adding debugger feature to gnome-builder. To contribute:
 
