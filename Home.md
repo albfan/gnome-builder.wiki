@@ -6,17 +6,17 @@ At this time this repo is focused on adding debugger feature to gnome-builder. T
 
 1. check jhbuild install
 
-    $ jhbuild sysdeps
+        $ jhbuild sysdeps
 
 2. config gnome-builder
 
-    $ echo "branches['gnome-builder'] = ('https://github.com/albfan/gnome-builder', 'debugger')" >> ~/.config/jhbuildrc
+        $ echo "branches['gnome-builder'] = ('https://github.com/albfan/gnome-builder', 'debugger')" >> ~/.config/jhbuildrc
 
 3. build
 
-    $ jhbuild build gnome-builder
+        $ jhbuild build gnome-builder
 4. run
 
-    $ jhbuild run gnome-builder
+        $ jhbuild run gnome-builder
 
 5. Provide feedback, complete open issues or add new ones (bugs or feature request) 
