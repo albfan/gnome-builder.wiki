@@ -1,4 +1,14 @@
-#Building gnome-builder
+##Intro
+
+Gnome builder worflow is based on its own gnome git repos and bugzilla. Read more here:
+
+https://wiki.gnome.org/Apps/Builder/Contribute
+
+While that's agile and powerful, its hard to follow big changes reapplying patchs buried inside a bugzilla conversation. This repos provide a easier approach to follow debugger feature and been able to contribute, pull, test or resolve bugs.
+
+Expect rebases and history rewritings as things evolve and patches are included upstream. (This is happened already https://git.gnome.org/browse/gnome-builder/commit/?h=wip/chergert/debugger)
+
+##Building gnome-builder
 
 gnome-builder depends on gnome bleeding edge modules, so compile and run it is hard on an existing distro. You should use [jhbuild](https://developer.gnome.org/jhbuild/) to create an up-to-date gnome environment ready to execute gnome-builder.
 
