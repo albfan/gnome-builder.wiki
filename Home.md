@@ -32,3 +32,24 @@ At this time this repo is focused on adding debugger feature to gnome-builder. T
         $ jhbuild run gnome-builder
 
 5. Provide feedback, complete open issues or add new ones (bugs or feature request) 
+
+## Learning GTK+, gtkmm, GObject and GLib
+
+Great as it is based on a template and full of examples and screenshots
+http://prognotes.net/2016/03/gtk-3-c-code-hello-world-tutorial-using-glade-3/
+
+
+https://people.gnome.org/~swilmet/glib-gtk-book/
+convert to html with htlatex mydocument.tex
+
+https://developer.gnome.org/gtkmm-tutorial/stable/
+Using templates from anjuta or builder implement it
+
+https://developer.gnome.org/gtk3/stable/gtk-getting-started.html
+Same for these examples
+
+https://developer.gnome.org/gobject/stable/
+gobject info and tutorial
+
+https://www.ibm.com/developerworks/linux/tutorials/l-glib/
+glib tutorial
