@@ -1,0 +1,28 @@
+https://flatpak.org/
+
+## Compiling:
+
+```
+flatpak remote-add --from gnome-nightly https://sdk.gnome.org/gnome-nightly.flatpakrepo
+flatpak install gnome-nightly org.gnome.Sdk
+flatpak build ./builder ./autogen.sh --enable-tracing, --enable-debug --with-channel=flatpak-nightly
+flatpak build builder make CFLAGS="-ggdb3 -O0"
+flatpak build builder make install
+```
+
+## Executing:
+
+    flatpak-builder --run builder org.gnome.Builder.json gnome-builder -vvvv
+
+## debugging:
+
+    flatpak-builder --run builder org.gnome.Builder.json /bin/bash
+    gdb --args gnome-builder -vvvv
+
+## Updating official flatpak package:
+
+```
+flatpak build-export repo builder
+flatpak remote-add --no-gpg-verify --if-not-exists builder-repo repo
+flatpak install builder-repo org.gnome.Builder
+```
