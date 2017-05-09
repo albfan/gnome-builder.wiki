@@ -15,29 +15,6 @@ gnome-builder depends on gnome bleeding edge modules, so compile and run it is h
 * [[jhbuild]]
 * [[flatpak]]
 
- [jhbuild](https://developer.gnome.org/jhbuild/) to create an up-to-date gnome environment ready to execute gnome-builder.
-
-At this time this repo is focused on adding debugger feature to gnome-builder. To contribute:
-
-1. check jhbuild install (install all required modules on distros outside debian and ubuntu, package names can differ: In my distro -arch linux- a required package xorg-macros is called xorg-util-macros, etc...)
-
-        $ jhbuild sysdeps
-
-2. config jhbuild to use this repo and debugger branch:
-
-        $ echo "branches['gnome-builder'] = ('https://github.com/albfan/gnome-builder', 'debugger')" >> ~/.config/jhbuildrc
-        $ echo "branches['nemiver'] = ('https://github.com/albfan/nemiver', 'master')" >> ~/.config/jhbuildrc
-
-3. build
-
-        $ jhbuild build nemiver #use buildone on next compilations
-        $ jhbuild build gnome-builder #use buildone on next compilations
-4. run
-
-        $ jhbuild run gnome-builder
-
-5. Provide feedback, complete open issues or add new ones (bugs or feature request) 
-
 ## Learning GTK+, gtkmm, GObject and GLib
 
 Great as it is based on a template and full of examples and screenshots
