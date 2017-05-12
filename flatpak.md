@@ -18,7 +18,7 @@ flatpak install gnome-nightly org.gnome.Sdk.Debug
 ```
 flatpak build-init builder org.gnome.Builder org.gnome.Sdk org.gnome.Platform master
 flatpak-builder builder org.gnome.Builder.json --stop-at gnome-builder
-flatpak build ./builder ./autogen.sh --enable-tracing, --enable-debug --with-channel=flatpak-nightly
+flatpak build builder ./autogen.sh --enable-tracing, --enable-debug --with-channel=flatpak-nightly
 flatpak build builder make CFLAGS="-ggdb3 -O0"
 flatpak build builder make install
 ```
