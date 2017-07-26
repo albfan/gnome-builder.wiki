@@ -37,7 +37,7 @@ flatpak build ../builder make install
 ```
 mkdir build-meson
 cd build-meson
-flatpak build ../builder meson ..
+flatpak build ../builder meson --prefix=/app --libdir=/app/lib -Denable_tracing=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
 flatpak build ../builder ninja
 flatpak build ../builder ninja install
 ```
