@@ -82,3 +82,10 @@ flatpak build-export repo builder
 flatpak remote-add --no-gpg-verify --if-not-exists builder-repo repo
 flatpak install builder-repo org.gnome.Builder
 ```
+
+## Building from Builder
+
+If you run from builder you could want to enter into flatpak from command line. Here for a supposed hello-world app (change as necessary):
+
+    $ flatpak-builder --run ~/.cache/gnome-builder/flatpak/staging/hello-world/flatpak\:org.gnome.Sdk-x86_64-master org.gnome.HelloWorld.flatpak.json /bin/bash
+
