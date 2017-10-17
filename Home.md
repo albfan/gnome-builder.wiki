@@ -10,6 +10,10 @@ Expect rebases and history rewritings as things evolve and patches are included 
 
 ## Building gnome-builder
 
+### Building deps
+
+ * [[sysprof]]
+
 gnome-builder depends on gnome bleeding edge modules, so compile and run it is hard on an existing distro. You should use:
 
 * [[jhbuild]]
