@@ -68,7 +68,7 @@ That way you can navigate to warnings and errors
 
 ## Executing:
 
-    flatpak-builder --run builder org.gnome.Builder.json gnome-builder -vvvv
+    flatpak-builder --run builder build-aux/flatpak/org.gnome.Builder.json gnome-builder -vvvv
 
 ## debugging:
 
