@@ -17,7 +17,7 @@ flatpak install gnome-nightly org.gnome.Sdk.Debug
 
 ```
 flatpak build-init builder org.gnome.Builder org.gnome.Sdk org.gnome.Platform master
-flatpak-builder --force-clean builder org.gnome.Builder.json --stop-at gnome-builder
+flatpak-builder --force-clean builder build-aux/flatpak/org.gnome.Builder.json --stop-at gnome-builder
 ```
 
 For out of tree builds
@@ -37,7 +37,7 @@ flatpak build ../builder make install
 ```
 mkdir build-meson
 cd build-meson
-flatpak build ../builder meson --prefix=/app --libdir=/app/lib -Denable_tracing=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
+flatpak build ../builder meson --prefix=/app --libdir=/app/lib --buildtype=debugoptimized -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
 flatpak build ../builder ninja
 flatpak build ../builder ninja install
 ```
