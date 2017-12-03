@@ -38,7 +38,7 @@ cd ..
 ```
 mkdir build-meson
 cd build-meson
-flatpak build ../builder meson --prefix=/app --libdir=/app/lib --buildtype=debugoptimized -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
+flatpak build ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --prefix=/app --libdir=/app/lib --buildtype=debugoptimized -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
 flatpak build ../builder ninja
 flatpak build ../builder ninja install
 cd ..
