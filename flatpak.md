@@ -7,17 +7,23 @@ flatpak remote-add --from gnome-nightly https://sdk.gnome.org/gnome-nightly.flat
 flatpak install gnome-nightly org.gnome.Sdk
 ```
 
+### debug symbols
+
 If you want Debug symbols (1,1Gb)
 
 ```
 flatpak install gnome-nightly org.gnome.Sdk.Debug
 ```
 
-Update runtimes:
+###Update runtimes
+
+From time to time runtime is updated
 
 ```
 flatpak update org.gnome.Sdk
 ```
+
+### Broken builds on nightly
 
 See on nigthly thinks can get broken. Check last time it was compiled in http://sdkbuilder.gnome.org/logs/ or https://build.gnome.org. Look for `build-gnome-sdk-images-master-x86_64.txt`
 
