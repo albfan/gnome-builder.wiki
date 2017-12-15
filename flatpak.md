@@ -13,6 +13,14 @@ If you want Debug symbols (1,1Gb)
 flatpak install gnome-nightly org.gnome.Sdk.Debug
 ```
 
+Update runtimes:
+
+```
+flatpak update org.gnome.Sdk
+```
+
+See on nigthly thinks can get broken. Check last time it was compiled in http://sdkbuilder.gnome.org/logs/ or https://build.gnome.org. Look for `build-gnome-sdk-images-master-x86_64.txt`
+
 ## Compiling: (out of tree)
 
 ```
