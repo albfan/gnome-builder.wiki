@@ -15,7 +15,7 @@ If you want Debug symbols (1,1Gb)
 flatpak install gnome-nightly org.gnome.Sdk.Debug
 ```
 
-###Update runtimes
+### Update runtimes
 
 From time to time runtime is updated
 
