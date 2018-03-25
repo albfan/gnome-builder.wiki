@@ -32,37 +32,19 @@ See on nigthly thinks can get broken. Check last time it was compiled in http://
 ```
 flatpak build-init builder org.gnome.Builder org.gnome.Sdk org.gnome.Platform master
 flatpak-builder --force-clean builder build-aux/flatpak/org.gnome.Builder.json --stop-at gnome-builder
-```
-
-For out of tree builds
-
-### Autotools
-
-```
-mkdir build-autotools
-cd build-autotools
-flatpak build ../builder ../autogen.sh --prefix=/app --enable-tracing --enable-debug --with-channel=flatpak-nightly
-flatpak build ../builder make CFLAGS="-ggdb3 -O0"
-flatpak build ../builder make install
-cd ..
-```
-
-### Meson
-
-```
 mkdir build-meson
 cd build-meson
 ```
 - debug optimized
 
 ```
-flatpak build --env=CFLAGS='-lm' ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --prefix=/app --libdir=/app/lib --buildtype=debugoptimized -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
+flatpak build --env=CFLAGS='-lm' ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --prefix=/app --libdir=lib --buildtype=debugoptimized -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
 ```
 
 - full debug
 
 ```
-flatpak build --env=CFLAGS='-lm -O0 -ggdb3' ../builder meson --prefix=/app --libdir=/app/lib --buildtype=plain -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
+flatpak build --env=CFLAGS='-lm -O0 -ggdb3' ../builder meson --prefix=/app --libdir=/app/lib --buildtype=plain -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_docs=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
 ```
 
 ```
@@ -74,19 +56,11 @@ cd ..
 ## Installing 
 
 ```
-flatpak build-finish --require-version=0.8.0 --allow=devel --talk-name=org.freedesktop.Flatpak --share=ipc --socket=x11 --socket=wayland --filesystem=home --filesystem=host --share=network --talk-name=org.gtk.vfs.* --system-talk-name=org.freedesktop.PolicyKit1 --system-talk-name=org.gnome.Sysprof2 --talk-name=org.gnome.CodeAssist.v1.* --filesystem=xdg-run/dconf --filesystem=~/.config/dconf:ro --talk-name=ca.desrt.dconf --env=DCONF_USER_CONFIG_DIR=.config/dconf --talk-name=org.freedesktop.FileManager1 --talk-name=org.gnome.SettingsDaemon.Color --talk-name=org.freedesktop.PackageKit --talk-name=org.freedesktop.secrets --filesystem=xdg-run/keyring --env=SSL_CERT_DIR=/etc/ssl/certs --filesystem=/etc/ssl:ro --filesystem=/etc/pki:ro --filesystem=/etc/ca-certificates:ro --filesystem=~/.local/share/flatpak --filesystem=/var/lib/flatpak builder
+flatpak build-finish --require-version=0.10.0 --allow=devel --talk-name=org.freedesktop.Flatpak --share=ipc --socket=x11 --socket=wayland --filesystem=home --filesystem=host --share=network --talk-name=org.gtk.vfs.* --system-talk-name=org.freedesktop.PolicyKit1 --system-talk-name=org.freedesktop.Avahi --system-talk-name=org.gnome.Sysprof2 --talk-name=org.gnome.CodeAssist.v1.* --filesystem=xdg-run/dconf --filesystem=~/.config/dconf:ro --talk-name=ca.desrt.dconf --env=DCONF_USER_CONFIG_DIR=.config/dconf --talk-name=org.freedesktop.FileManager1 --talk-name=org.gnome.SettingsDaemon.Color --talk-name=org.freedesktop.PackageKit --talk-name=org.freedesktop.secrets --filesystem=xdg-run/keyring --env=SSL_CERT_DIR=/etc/ssl/certs --filesystem=/etc/ssl:ro --filesystem=/etc/pki:ro --filesystem=/etc/ca-certificates:ro --filesystem=~/.local/share/flatpak --filesystem=/var/lib/flatpak builder
 ```
 
 ## Compile with vim
 
-### Autotools
-```
-vim
-:set makeprg=flatpak\ build\ builder\ make
-:make
-```
-
-### Meson
 ```
 vim
 :set makeprg=flatpak\ build\ builder\ ninja
