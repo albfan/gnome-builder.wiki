@@ -56,13 +56,13 @@ cd build-meson
 - debug optimized
 
 ```
-flatpak build ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --prefix=/app --libdir=/app/lib --buildtype=debugoptimized -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
+flatpak build --env=CFLAGS='-lm' ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --prefix=/app --libdir=/app/lib --buildtype=debugoptimized -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
 ```
 
 - full debug
 
 ```
-flatpak build --env=CFLAGS='-O0 -ggdb3' ../builder meson --prefix=/app --libdir=/app/lib --buildtype=plain -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
+flatpak build --env=CFLAGS='-lm -O0 -ggdb3' ../builder meson --prefix=/app --libdir=/app/lib --buildtype=plain -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_introspection=true -Dwith_vapi=true -Dwith_docs=true -Dwith_channel=flatpak-nightly ..
 ```
 
 ```
