@@ -44,7 +44,7 @@ flatpak build --env=CFLAGS='-lm' ../builder meson -Dglobal_c_args="['-ggdb3', '-
 - full debug
 
 ```
-flatpak build --env=CFLAGS='-lm -O0 -ggdb3' ../builder meson --prefix=/app --libdir=/app/lib --buildtype=plain -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_docs=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
+flatpak build --env=CFLAGS='-lm -O0 -ggdb3' ../builder meson --prefix=/app --libdir=lib --buildtype=plain -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
 ```
 
 ```
