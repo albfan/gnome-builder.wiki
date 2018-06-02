@@ -3,12 +3,12 @@
     mkfifo fifo_stdin
     mkfifo fifo_stdout
 
-In other terminal, open stdout on background, and write to stdin: 
+2. In other terminal, open stdout on background, and write to stdin: 
 
     cat fifo_stdout &
     rlwrap cat > fifo_stdin
 
-In your python code add: 
+3. In your python code add: 
 
     import pdb
     mypdb=pdb.Pdb(stdin=open('fifo_stdin','r'), stdout=open('fifo_stdout','w'))
