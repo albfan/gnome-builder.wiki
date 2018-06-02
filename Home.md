@@ -19,6 +19,12 @@ gnome-builder depends on gnome bleeding edge modules, so compile and run it is h
 * [[jhbuild]]
 * [[flatpak]]
 
+## Debug pygobject
+
+Many parts of Builder are based on introspection, running mostly through python. Learn how to debug them
+
+* [[debug pygobject]]
+
 ## Learning GTK+, gtkmm, GObject and GLib
 
 Great as it is based on a template and full of examples and screenshots
