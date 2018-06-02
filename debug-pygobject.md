@@ -5,8 +5,7 @@
 
 2. In other terminal, open stdout on background, and write to stdin: 
 
-        cat fifo_stdout &
-        rlwrap cat > fifo_stdin
+        cat fifo_stdout & rlwrap cat > fifo_stdin
 
 3. In your python code add: 
 
