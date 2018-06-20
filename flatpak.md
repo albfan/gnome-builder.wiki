@@ -56,7 +56,7 @@ cd ..
 ## Installing 
 
 ```
-flatpak build-finish --require-version=0.10.0 --allow=devel --talk-name=org.freedesktop.Flatpak --share=ipc --socket=x11 --socket=wayland --filesystem=home --filesystem=host --share=network --talk-name=org.gtk.vfs.* --system-talk-name=org.freedesktop.PolicyKit1 --system-talk-name=org.freedesktop.Avahi --system-talk-name=org.gnome.Sysprof2 --talk-name=org.gnome.CodeAssist.v1.* --filesystem=xdg-run/dconf --filesystem=~/.config/dconf:ro --talk-name=ca.desrt.dconf --env=DCONF_USER_CONFIG_DIR=.config/dconf --talk-name=org.freedesktop.FileManager1 --talk-name=org.gnome.SettingsDaemon.Color --talk-name=org.freedesktop.PackageKit --talk-name=org.freedesktop.secrets --filesystem=xdg-run/keyring --env=SSL_CERT_DIR=/etc/ssl/certs --filesystem=/etc/ssl:ro --filesystem=/etc/pki:ro --filesystem=/etc/ca-certificates:ro --filesystem=~/.local/share/flatpak --filesystem=/var/lib/flatpak builder
+flatpak-builder --finish-only  builder build-aux/flatpak/org.gnome.Builder.json
 ```
 
 ## Compile with vim
