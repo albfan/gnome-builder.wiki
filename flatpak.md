@@ -31,7 +31,7 @@ See on nigthly thinks can get broken. Check last time it was compiled in http://
 
 ```
 flatpak build-init builder org.gnome.Builder org.gnome.Sdk org.gnome.Platform master
-flatpak-builder --force-clean builder build-aux/flatpak/org.gnome.Builder.json --stop-at gnome-builder
+flatpak-builder --ccache --force-clean builder build-aux/flatpak/org.gnome.Builder.json --stop-at gnome-builder
 mkdir build-meson
 cd build-meson
 ```
