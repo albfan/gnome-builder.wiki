@@ -75,7 +75,7 @@ That way you can navigate to warnings and errors
 
 ## debugging:
 
-    flatpak-builder --run builder build-aux/flatpak/org.gnome.Builder.json /bin/bash
+    flatpak-builder --devel --run builder build-aux/flatpak/org.gnome.Builder.json /bin/bash
     gdb --args gnome-builder -vvvv
 
 ## Updating official flatpak package:
