@@ -38,7 +38,7 @@ cd build-meson
 - debug optimized
 
 ```
-flatpak build --env=CFLAGS='-lm' ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --prefix=/app --libdir=lib --buildtype=debugoptimized -Dfusermount_wrapper=true -Dwith_tcmalloc=true -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
+flatpak build --env=CFLAGS='-lm' ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --libdir=lib --buildtype=debugoptimized -Dfusermount_wrapper=true -Dwith_tcmalloc=true -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
 ```
 
 - full debug
