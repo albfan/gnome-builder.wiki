@@ -32,25 +32,22 @@ See on nigthly thinks can get broken. Check last time it was compiled in http://
 ```
 flatpak build-init builder org.gnome.Builder org.gnome.Sdk org.gnome.Platform master
 flatpak-builder --ccache --force-clean builder build-aux/flatpak/org.gnome.Builder.json --stop-at gnome-builder
-mkdir build-meson
-cd build-meson
 ```
 - debug optimized
 
 ```
-flatpak build --env=CFLAGS='-lm' ../builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --libdir=lib --buildtype=debugoptimized -Dfusermount_wrapper=true -Dwith_tcmalloc=true -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
+flatpak build --env=CFLAGS='-lm' builder meson -Dglobal_c_args="['-ggdb3', '-O0']" --libdir=lib --buildtype=debugoptimized -Dfusermount_wrapper=true -Dwith_tcmalloc=true -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true build-meson
 ```
 
 - full debug
 
 ```
-flatpak build --env=CFLAGS='-lm -O0 -ggdb3' ../builder meson --prefix=/app --libdir=lib --buildtype=plain -Dfusermount_wrapper=true -Dwith_tcmalloc=true -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true ..
+flatpak build --env=CFLAGS='-lm -O0 -ggdb3' builder meson --prefix=/app --libdir=lib --buildtype=plain -Dfusermount_wrapper=true -Dwith_tcmalloc=true -Denable_tracing=true -Dwith_help=true -Denable_debug=true -Dwith_channel=flatpak-nightly -Dwith_deviced=true build-meson
 ```
 
 ```
-flatpak build ../builder ninja
-flatpak build ../builder ninja install
-cd ..
+flatpak build builder ninja -C build-meson
+flatpak build builder ninja -C build-meson install
 ```
 
 ## Installing 
